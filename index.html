@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Bikepedia</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<div class="navsystem">
+
+  <div class="search-container">
+    <input type="text" id="search" placeholder="Search..." onkeydown="goSearch(event)">
+    <i class="fa fa-search" onclick="goSearchClick()"></i>
+  </div>
+<h1 class="home">Bikepedia</h1>
+  <nav class="navbar">
+    <a class="nav" href="index.html">Home</a>
+    <a class="nav" href="bikes.html">Bikes</a>
+    <a class="nav" href="parts.html">Parts</a>
+  </nav>
+</div>
+
+<h1 class="head"> Why Bikepedia? </h1>
+<hr>
+<p> Bikepedia allows you to view any bike you want to! Bikepedia also lets you view bike parts!</p>
+<p> Why us? We offer a range of bikes that you can view and look at the prices and go to the cheapest website that sells it!</p>
+<p>The Bikepedia has a search bar to find any bike on our page!</p>
+<p>We also have a parts page where you can view bike parts and their prices!</p>
+
+<script>
+function goSearch(event) {
+  if (event.key === "Enter") {
+    var q = document.getElementById("search").value;
+    window.location.href = "bikes.html?q=" + q;
+  }
+}
+
+function goSearchClick() {
+  var q = document.getElementById("search").value;
+  window.location.href = "bikes.html?q=" + q;
+}
+</script>
+
+</body>
+</html>

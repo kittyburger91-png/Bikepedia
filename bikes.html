@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Bikes - Bikepedia</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<div class="navsystem">
+  <div class="search-container">
+    <input type="text" id="search" placeholder="Search..." oninput="search()">
+    <i class="fa fa-search"></i>
+  </div>
+<h1 class="home">Bikepedia</h1>
+  <nav class="navbar">
+    <a class="nav" href="index.html">Home</a>
+    <a class="nav" href="bikes.html">Bikes</a>
+  </nav>
+</div>
+
+
+<div class="content">
+  <h2 class="blue">All Bikes</h2>
+  <hr>
+</div>
+
+
+<div id="bikelist">
+
+  <a class="bike-card" href="yeti-sb160C4.html" style="background-image: url('images/yetisb160C4.jpg');">
+    <div class="bike-text">Yeti SB160 C4<br>$12,999</div>
+  </a>
+
+  <a class="bike-card" href="yeti-sb160T1.html" style="background-image: url('images/yetisb160T1.jpg');">
+    <div class="bike-text">Yeti SB160 T1<br>$16,500</div>
+  </a>
+
+  <a class="bike-card" href="yeti-sb160T2.html" style="background-image: url('images/yetisb160T2.jpg');">
+    <div class="bike-text">Yeti SB160 T2<br>$17,140</div>
+  </a>
+
+  <a class="bike-card" href="yeti-sb160T3.html" style="background-image: url('images/yetisb160T3.jpg');">
+    <div class="bike-text">Yeti SB160 T3<br>$20,950</div>
+  </a>
+
+  <a class="bike-card" href="yet-sb160T4.html" style="background-image: url('images/yetisb160T4.jpg');">
+    <div class="bike-text">Yeti SB160 T4<br>$23,960</div>
+  </a>
+
+  <a class="bike-card" href="trek-marlin.html" style="background-image: url('images/marlin.jpg');">
+    <div class="bike-text">Trek Marlin 7 Gen 3<br>$1,299</div>
+  </a>
+
+  <a class="bike-card" href="cannondale-caad13.html" style="background-image: url('images/caad13.jpg');">
+    <div class="bike-text">Cannondale CAAD13 Disc 105<br>$1,999</div>
+  </a>
+
+  <a class="bike-card" href="pinarello-dogma.html" style="background-image: url('images/dogma.jpg');">
+    <div class="bike-text">Pinarello Dogma F<br>$15,000</div>
+  </a>
+
+</div>
+
+<hr>
+
+<script>
+function search() {
+  var input = document.getElementById("search").value.toLowerCase();
+  var bikes = document.getElementsByClassName("bike-card");
+
+  for (var i = 0; i < bikes.length; i++) {
+    if (bikes[i].innerText.toLowerCase().includes(input)) {
+      bikes[i].style.display = "flex";
+    } else {
+      bikes[i].style.display = "none";
+    }
+  }
+}
+
+
+var params = new URLSearchParams(window.location.search);
+if (params.get("q")) {
+  document.getElementById("search").value = params.get("q");
+  search();
+}
+</script>
+
+</body>
+</html>
